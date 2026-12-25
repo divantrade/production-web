@@ -76,10 +76,42 @@ const nextConfig: NextConfig = {
             value: 'strict-origin-when-cross-origin',
           },
           {
+            // Same as middleware.ts: on Cloudflare this value wins over the middleware's
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
+            value: 'camera=(), microphone=(), geolocation=(), interest-cohort=(), payment=(), usb=()',
           },
         ],
+      },
+      // The same values vercel.json gives these files, which Cloudflare does not read
+      {
+        source: '/:file(favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest)',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      {
+        source: '/:file(favicon.ico|icon.png|apple-icon.png)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      // Keeps the Cloudflare trial address out of search engines
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.workers\\.dev' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
+
+  // The Vercel dashboard does the same for the Vercel copy
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.luxorfilm.net' }],
+        destination: 'https://luxorfilm.net/:path*',
+        permanent: true,
       },
     ];
   },

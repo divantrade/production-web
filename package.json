@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "cf:build": "opennextjs-cloudflare build && node cloudflare/video-sizes.mjs",
+    "cf:deploy": "opennextjs-cloudflare deploy",
     "lint": "next lint",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -29,7 +31,7 @@
     "@sanity/vision": "^4.9.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.43.0",
-    "next": "15.5.27",
+    "next": "15.5.31",
     "next-intl": "^4.8.2",
     "next-sanity": "^11.1.0",
     "react": "19.1.0",
@@ -41,6 +43,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@opennextjs/cloudflare": "1.21.2",
     "@playwright/test": "^1.63.0",
     "@sentry/nextjs": "^10.12.0",
     "@tailwindcss/postcss": "^4",
@@ -52,7 +55,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.27",
+    "eslint-config-next": "15.5.31",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jest-dom": "^5.5.0",
     "eslint-plugin-testing-library": "^7.8.0",
@@ -63,6 +66,7 @@
     "playwright": "^1.63.0",
     "prettier": "^3.6.2",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.177.0"
   }
 }

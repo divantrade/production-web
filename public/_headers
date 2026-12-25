@@ -1,0 +1,17 @@
+# Cloudflare only: next.config and vercel.json headers do not reach static files there.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000
+  Access-Control-Allow-Origin: *
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/:file.svg
+  Cache-Control: public, max-age=31536000, immutable
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
