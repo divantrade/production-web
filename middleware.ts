@@ -5,9 +5,26 @@ import { routing } from './i18n/routing';
 
 const intlMiddleware = createMiddleware(routing);
 
+// Same as the redirects in vercel.json, which Cloudflare does not read. Done here and not in
+// next.config.ts because redirects from there carry no security headers on Cloudflare.
+const movedPages: Record<string, string> = {
+  '/home': '/',
+  '/portfolio': '/work',
+  '/projects': '/work',
+};
+
 export function middleware(request: NextRequest) {
   // Skip locale handling for API routes and static files
   const { pathname } = request.nextUrl;
+
+  const movedTo = Object.hasOwn(movedPages, pathname) ? movedPages[pathname] : undefined;
+  if (movedTo) {
+    const url = request.nextUrl.clone();
+    url.pathname = movedTo;
+    const response = NextResponse.redirect(url, 308);
+    applySecurityHeaders(response, request);
+    return response;
+  }
 
   if (
     pathname.startsWith('/api/') ||
