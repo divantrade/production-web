@@ -6,11 +6,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
-  // Added right before the switch; they only work while the DNS records are Proxied.
-  // "routes": [
-  //   { "pattern": "luxorfilm.net/*", "zone_name": "luxorfilm.net" },
-  //   { "pattern": "www.luxorfilm.net/*", "zone_name": "luxorfilm.net" }
-  // ],
+  // They only work while the DNS records are Proxied.
+  "routes": [
+    { "pattern": "luxorfilm.net/*", "zone_name": "luxorfilm.net" },
+    { "pattern": "www.luxorfilm.net/*", "zone_name": "luxorfilm.net" }
+  ],
   "observability": { "enabled": true },
   "assets": {
     "directory": ".open-next/assets",
